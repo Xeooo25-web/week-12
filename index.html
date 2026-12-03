@@ -1,232 +1,2496 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Order & Payment</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Doll Heaven — Katalog Boneka Rajut Handmade</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+
   <style>
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body {
-      background: #121212;
-      color: #f4f4f5;
-      display: flex;
-      justify-content: center;
-      padding: 24px 16px;
+    :root {
+      --rm-paper: #FAF4EC;
+      --rm-card: #FFFDF9;
+      --rm-soft: #F3E6D5;
+      --rm-accent: #D6684E;
+      --rm-accent-dark: #B64F37;
+      --rm-ink: #3B271C;
+      --rm-muted: #7A6051;
+      --rm-stitch: #C9A485;
+      --rm-tape: rgba(236, 198, 152, 0.78);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body.rm-unique-page {
       margin: 0;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--rm-ink);
+      background-color: var(--rm-paper);
+      background-image:
+        linear-gradient(rgba(201, 164, 133, 0.16) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(201, 164, 133, 0.16) 1px, transparent 1px);
+      background-size: 28px 28px;
+      line-height: 1.6;
+      transition: background-color 0.35s ease;
+      padding-bottom: 70px;
     }
-    .card {
-      background: #1e1e22;
-      border: 1px solid #2e2e34;
-      border-radius: 14px;
-      width: 100%;
-      max-width: 440px;
-      padding: 24px;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+
+    .rm-unique-page .container {
+      width: min(1140px, 92%);
+      margin: 0 auto;
     }
-    h2 { margin: 0 0 6px; font-size: 1.3rem; }
-    p.sub { margin: 0 0 20px; color: #a1a1aa; font-size: 0.9rem; }
-    label { display: block; font-size: 0.85rem; margin-bottom: 6px; color: #d4d4d8; }
-    input, select, textarea {
-      width: 100%;
-      padding: 10px 12px;
-      margin-bottom: 16px;
-      border-radius: 8px;
-      border: 1px solid #3f3f46;
-      background: #141417;
+
+    .rm-unique-page h1,
+    .rm-unique-page h2,
+    .rm-unique-page h3,
+    .rm-unique-page .brand-title,
+    .rm-unique-page .stat-number,
+    .rm-unique-page .product-price,
+    .rm-unique-page .footer-brand,
+    .cert-title-font {
+      font-family: 'Fredoka', cursive, sans-serif;
+    }
+
+    /* Styling Fallback Topbar */
+    #site-topbar {
+      background: rgba(255, 253, 249, 0.94);
+      border-bottom: 2px dashed var(--rm-stitch);
+      padding: 10px 0;
+      position: sticky;
+      top: 0;
+      z-index: 990;
+      backdrop-filter: blur(8px);
+    }
+
+    #site-topbar .container,
+    #site-topbar > div {
+      width: min(1140px, 92%);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    #site-topbar a {
+      text-decoration: none;
+      color: var(--rm-ink);
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 6px 14px;
+      border-radius: 999px;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    #site-topbar a:hover,
+    #site-topbar a.active {
+      background: var(--rm-accent);
       color: #fff;
+    }
+
+    /* Progress Benang Wol di Atas Layar */
+    .yarn-progress-track {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 5px;
+      z-index: 9999;
+      pointer-events: none;
+    }
+
+    .yarn-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: repeating-linear-gradient(
+        -45deg,
+        var(--rm-accent),
+        var(--rm-accent) 8px,
+        #F0A892 8px,
+        #F0A892 16px
+      );
+      border-radius: 0 6px 6px 0;
+    }
+
+    .yarn-floating-ball {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: var(--rm-card);
+      border: 2px dashed var(--rm-stitch);
+      display: grid;
+      place-items: center;
+      font-size: 1.45rem;
+      box-shadow: 0 8px 20px rgba(59, 39, 28, 0.16);
+      cursor: pointer;
+      z-index: 998;
+      transition: transform 0.25s ease;
+    }
+
+    .yarn-floating-ball:hover {
+      transform: scale(1.12);
+    }
+
+    /* ==========================================================================
+       MASKOT BONEKA RAJUT: JALAN, WAVING, & BISA DIANGKAT GELANTUNGAN (DRAGGABLE)
+       ========================================================================== */
+    .mascot-stage {
+      position: fixed;
+      bottom: 10px;
+      left: 24px;
+      z-index: 1050;
+      pointer-events: none;
+      will-change: transform;
+    }
+
+    .mascot-actor {
+      position: relative;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      pointer-events: auto;
+      cursor: grab;
+      touch-action: none;
+      user-select: none;
+    }
+
+    .mascot-actor:active,
+    .mascot-actor.is-grabbed {
+      cursor: grabbing;
+    }
+
+    .mascot-bubble {
+      position: absolute;
+      bottom: 104px;
+      left: 50%;
+      transform: translateX(-50%) scale(0.85);
+      background: var(--rm-card);
+      color: var(--rm-ink);
+      border: 2px dashed var(--rm-stitch);
+      box-shadow: 0 8px 20px rgba(59, 39, 28, 0.14);
+      padding: 7px 13px;
+      border-radius: 16px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      white-space: nowrap;
+      opacity: 0;
+      transition: opacity 0.25s ease, transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+      pointer-events: none;
+    }
+
+    .mascot-bubble::after {
+      content: "";
+      position: absolute;
+      bottom: -7px;
+      left: 50%;
+      transform: translateX(-50%) rotate(45deg);
+      width: 11px;
+      height: 11px;
+      background: var(--rm-card);
+      border-right: 2px dashed var(--rm-stitch);
+      border-bottom: 2px dashed var(--rm-stitch);
+    }
+
+    .mascot-bubble.bubble-below {
+      bottom: auto;
+      top: 106px;
+    }
+
+    .mascot-bubble.bubble-below::after {
+      bottom: auto;
+      top: -7px;
+      border-right: none;
+      border-bottom: none;
+      border-left: 2px dashed var(--rm-stitch);
+      border-top: 2px dashed var(--rm-stitch);
+    }
+
+    .mascot-bubble.visible {
+      opacity: 1;
+      transform: translateX(-50%) scale(1);
+    }
+
+    .mascot-swing-wrap {
+      width: 92px;
+      height: 98px;
+      transform-origin: 46px 18px;
+      will-change: transform;
+    }
+
+    .mascot-flip-wrap {
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0 6px 10px rgba(59, 39, 28, 0.18));
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.25s ease;
+    }
+
+    .mascot-actor.facing-left .mascot-flip-wrap {
+      transform: scaleX(-1);
+    }
+
+    .mascot-actor.squish-hop .mascot-flip-wrap {
+      transform: scale(0.88, 1.14) translateY(-8px);
+    }
+
+    .mascot-actor.squish-land .mascot-flip-wrap {
+      transform: scale(1.16, 0.84) translateY(4px);
+    }
+
+    .mascot-actor.is-grabbed .mascot-flip-wrap {
+      filter: drop-shadow(0 18px 20px rgba(59, 39, 28, 0.25));
+      transform: scale(0.94, 1.08);
+    }
+
+    .mascot-actor.facing-left.is-grabbed .mascot-flip-wrap {
+      transform: scaleX(-1) scale(0.94, 1.08);
+    }
+
+    .mascot-actor.is-grabbed .mascot-floor-shadow {
+      opacity: 0;
+    }
+
+    .mascot-actor.is-grabbed .mascot-foot-left {
+      transform-origin: 46px 96px;
+      animation: footDangleA 0.45s ease-in-out infinite alternate;
+    }
+
+    .mascot-actor.is-grabbed .mascot-foot-right {
+      transform-origin: 74px 96px;
+      animation: footDangleB 0.45s ease-in-out infinite alternate;
+    }
+
+    .mascot-actor.is-grabbed .mascot-paw-left {
+      transform-origin: 35px 68px;
+      animation: pawFlailLeft 0.35s ease-in-out infinite alternate;
+    }
+
+    .mascot-actor.is-grabbed .mascot-paw-wave {
+      transform-origin: 85px 68px;
+      animation: pawFlailRight 0.35s ease-in-out infinite alternate;
+    }
+
+    .mascot-actor.is-walking .mascot-body-group {
+      animation: mascotWaddle 0.55s ease-in-out infinite alternate;
+      transform-origin: 60px 95px;
+    }
+
+    .mascot-actor.is-walking .mascot-foot-left {
+      animation: footStepA 0.55s ease-in-out infinite alternate;
+    }
+
+    .mascot-actor.is-walking .mascot-foot-right {
+      animation: footStepB 0.55s ease-in-out infinite alternate;
+    }
+
+    .mascot-paw-wave {
+      transform-origin: 86px 68px;
+    }
+
+    .mascot-actor.is-waving .mascot-paw-wave {
+      animation: pawWaving 0.42s ease-in-out infinite alternate;
+    }
+
+    .mascot-actor.is-waving .mascot-body-group {
+      animation: happyBounce 0.6s ease-in-out infinite alternate;
+      transform-origin: 60px 95px;
+    }
+
+    @keyframes mascotWaddle {
+      0% { transform: rotate(-4deg) translateY(0px); }
+      100% { transform: rotate(4deg) translateY(-3px); }
+    }
+
+    @keyframes footStepA {
+      0% { transform: translateY(0px); }
+      100% { transform: translateY(-5px); }
+    }
+
+    @keyframes footStepB {
+      0% { transform: translateY(-5px); }
+      100% { transform: translateY(0px); }
+    }
+
+    @keyframes footDangleA {
+      0% { transform: rotate(-14deg) translateY(3px); }
+      100% { transform: rotate(10deg) translateY(4px); }
+    }
+
+    @keyframes footDangleB {
+      0% { transform: rotate(14deg) translateY(4px); }
+      100% { transform: rotate(-10deg) translateY(3px); }
+    }
+
+    @keyframes pawFlailLeft {
+      0% { transform: rotate(18deg); }
+      100% { transform: rotate(42deg); }
+    }
+
+    @keyframes pawFlailRight {
+      0% { transform: rotate(-18deg); }
+      100% { transform: rotate(-42deg); }
+    }
+
+    @keyframes pawWaving {
+      0% { transform: rotate(-18deg); }
+      100% { transform: rotate(-58deg); }
+    }
+
+    @keyframes happyBounce {
+      0% { transform: translateY(0px) scale(1, 1); }
+      100% { transform: translateY(-4px) scale(1.03, 0.97); }
+    }
+
+    /* Header Toko */
+    .rm-unique-page .site-header {
+      background: transparent;
+      border: none;
+      padding: 26px 0 14px;
+    }
+
+    .rm-unique-page .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .rm-unique-page .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .rm-unique-page .brand-logo {
+      width: 60px;
+      height: 60px;
+      border-radius: 18px;
+      background: var(--rm-card);
+      border: 2px dashed var(--rm-stitch);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 6px 14px rgba(59, 39, 28, 0.08);
+      transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+      cursor: pointer;
+    }
+
+    .rm-unique-page .brand-logo:hover {
+      transform: rotate(-10deg) scale(1.08);
+    }
+
+    .rm-unique-page .brand-title {
+      margin: 0;
+      font-size: 1.9rem;
+      line-height: 1.1;
+      color: var(--rm-ink);
+    }
+
+    .rm-unique-page .brand-subtitle {
+      margin: 2px 0 0;
+      font-size: 0.88rem;
+      color: var(--rm-muted);
+      font-weight: 600;
+    }
+
+    .rm-unique-page .header-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .rm-unique-page .badge {
+      background: var(--rm-card);
+      border: 1.5px dashed var(--rm-stitch);
+      color: var(--rm-ink);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      box-shadow: 0 3px 8px rgba(59, 39, 28, 0.04);
+    }
+
+    .btn-open-cert-header {
+      background: var(--rm-accent);
+      color: #fff;
+      border: 2px solid #fff;
+      box-shadow: 0 0 0 1.5px var(--rm-accent), 0 4px 12px rgba(214, 104, 78, 0.25);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .btn-open-cert-header:hover {
+      transform: translateY(-2px) scale(1.03);
+    }
+
+    /* Hero Scrapbook & Papan Mood Benang */
+    .rm-unique-page .hero {
+      padding: 14px 0 34px;
+      background: transparent;
+    }
+
+    .rm-unique-page .hero-box {
+      position: relative;
+      background: var(--rm-card);
+      border: 2px dashed var(--rm-stitch);
+      box-shadow:
+        0 0 0 7px var(--rm-card),
+        0 16px 34px rgba(59, 39, 28, 0.09);
+      border-radius: 26px;
+      padding: 36px 34px;
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .hero-tape {
+      position: absolute;
+      top: -13px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-1.5deg);
+      width: 130px;
+      height: 26px;
+      background: var(--rm-tape);
+      border-left: 2px dotted rgba(255, 255, 255, 0.85);
+      border-right: 2px dotted rgba(255, 255, 255, 0.85);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+    }
+
+    .rm-unique-page .hero-tag {
+      display: inline-block;
+      background: var(--rm-accent);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 1.3px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      transition: background-color 0.3s ease;
+    }
+
+    .rm-unique-page .hero-content h2 {
+      font-size: clamp(1.8rem, 3.2vw, 2.55rem);
+      line-height: 1.18;
+      margin: 0 0 12px;
+      color: var(--rm-ink);
+    }
+
+    .rm-unique-page .hero-content p {
+      color: var(--rm-muted);
+      font-size: 0.96rem;
+      margin: 0 0 20px;
+      line-height: 1.65;
+    }
+
+    /* Pemilih Mood Warna Benang */
+    .yarn-mood-bar {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: var(--rm-paper);
+      border: 1.5px dashed var(--rm-stitch);
+      padding: 9px 15px;
+      border-radius: 16px;
+    }
+
+    .yarn-mood-bar span {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--rm-ink);
+    }
+
+    .mood-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2.5px solid #fff;
+      box-shadow: 0 0 0 1.5px var(--rm-stitch);
+      cursor: pointer;
+      padding: 0;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .mood-btn:hover { transform: scale(1.18); }
+    .mood-btn.active {
+      transform: scale(1.22);
+      box-shadow: 0 0 0 2.5px var(--rm-ink);
+    }
+
+    /* Kartu Statistik */
+    .rm-unique-page .hero-stats {
+      background: var(--rm-paper);
+      border: 2px dashed var(--rm-stitch);
+      border-radius: 20px;
+      padding: 22px 16px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      text-align: center;
+      transform: rotate(1.2deg);
+    }
+
+    .rm-unique-page .stat-number {
+      display: block;
+      font-size: 1.55rem;
+      color: var(--rm-accent);
+      font-weight: 700;
+    }
+
+    .rm-unique-page .stat-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--rm-muted);
+    }
+
+    /* Toolbar Filter & Pencarian */
+    .rm-unique-page .main-section {
+      padding: 24px 0 48px;
+    }
+
+    .rm-unique-page .section-heading {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto 24px;
+    }
+
+    .rm-unique-page .section-heading h2 {
+      font-size: clamp(1.6rem, 2.8vw, 2.2rem);
+      margin: 0 0 6px;
+    }
+
+    .rm-unique-page .section-heading p {
+      margin: 0;
+      color: var(--rm-muted);
       font-size: 0.95rem;
     }
-    .total-box {
-      background: #27272a;
-      padding: 14px;
-      border-radius: 10px;
+
+    .craft-toolbar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 18px;
-      font-weight: 600;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 30px;
     }
-    .total-price { color: #4ade80; font-size: 1.2rem; }
-    button {
-      width: 100%;
-      padding: 12px;
-      border: none;
-      border-radius: 8px;
-      background: #6366f1;
-      color: white;
-      font-weight: 600;
-      font-size: 1rem;
-      cursor: pointer;
-      transition: 0.2s;
-    }
-    button:hover { background: #4f46e5; }
-    .btn-secondary { background: #3f3f46; margin-top: 8px; }
-    .btn-secondary:hover { background: #52525b; }
-    .hidden { display: none; }
-    .pay-info {
-      background: #141417;
-      border: 1px dashed #52525b;
-      padding: 16px;
-      border-radius: 10px;
-      text-align: center;
-      margin-bottom: 16px;
-    }
-    .qr-placeholder {
-      width: 140px;
-      height: 140px;
-      margin: 10px auto;
-      background: #fff;
-      color: #000;
+
+    .craft-tabs {
       display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .craft-chip {
+      background: var(--rm-card);
+      border: 2px dashed var(--rm-stitch);
+      color: var(--rm-ink);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .craft-chip:hover { transform: translateY(-2px); }
+
+    .craft-chip.active {
+      background: var(--rm-accent);
+      color: #fff;
+      border-style: solid;
+      border-color: var(--rm-accent);
+    }
+
+    .craft-search {
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 2px dashed var(--rm-stitch);
+      background: var(--rm-card);
+      color: var(--rm-ink);
+      font-family: inherit;
+      font-size: 0.88rem;
+      min-width: 250px;
+    }
+
+    .craft-search:focus {
+      outline: none;
+      border-style: solid;
+      border-color: var(--rm-accent);
+    }
+
+    /* Katalog Grid Polaroid Scrapbook */
+    .rm-unique-page .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 32px 26px;
+    }
+
+    .rm-unique-page .product-card {
+      position: relative;
+      background: var(--rm-card);
+      border: 2px dashed var(--rm-stitch);
+      border-radius: 22px;
+      padding: 16px;
+      box-shadow:
+        0 0 0 5px var(--rm-card),
+        0 12px 24px rgba(59, 39, 28, 0.08);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+    }
+
+    .rm-unique-page .product-card:nth-child(odd) { transform: rotate(-0.8deg); }
+    .rm-unique-page .product-card:nth-child(even) { transform: rotate(0.8deg); }
+
+    .rm-unique-page .product-card:hover {
+      transform: translateY(-8px) rotate(0deg) scale(1.01);
+      box-shadow:
+        0 0 0 5px var(--rm-card),
+        0 20px 34px rgba(59, 39, 28, 0.14);
+      z-index: 3;
+    }
+
+    .card-tape {
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-2deg);
+      width: 78px;
+      height: 18px;
+      background: var(--rm-tape);
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    .rm-unique-page .product-visual {
+      position: relative;
+      height: 215px;
+      border-radius: 15px;
+      overflow: hidden;
+      background: radial-gradient(circle, #FFFDF9 25%, var(--rm-soft) 100%);
+      border: 1.5px dashed var(--rm-stitch);
+      margin-bottom: 14px;
+      cursor: pointer;
+    }
+
+    .rm-unique-page .product-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .rm-unique-page .product-card:hover .product-visual img {
+      transform: scale(1.08);
+    }
+
+    .rm-unique-page .product-code {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: #FFF7E8;
+      border: 1.5px solid var(--rm-stitch);
+      color: var(--rm-ink);
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+      z-index: 2;
+    }
+
+    .rm-unique-page .product-category {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(255, 253, 249, 0.94);
+      border: 1px dashed var(--rm-stitch);
+      color: var(--rm-ink);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      z-index: 2;
+    }
+
+    .peek-badge {
+      position: absolute;
+      bottom: 9px;
+      right: 9px;
+      background: rgba(59, 39, 28, 0.85);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      opacity: 0;
+      transform: translateY(6px);
+      transition: all 0.25s ease;
+    }
+
+    .rm-unique-page .product-visual:hover .peek-badge {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .rm-unique-page .product-body {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .rm-unique-page .product-title {
+      font-size: 1.2rem;
+      margin: 0 0 6px;
+      color: var(--rm-ink);
+    }
+
+    .rm-unique-page .product-desc {
+      font-size: 0.85rem;
+      color: var(--rm-muted);
+      margin: 0 0 12px;
+      line-height: 1.5;
+    }
+
+    .rm-unique-page .product-specs {
+      background: var(--rm-paper);
+      border: 1px dashed var(--rm-stitch);
+      border-radius: 12px;
+      padding: 8px 11px;
+      margin-bottom: 14px;
+    }
+
+    .rm-unique-page .spec-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      padding: 2px 0;
+    }
+
+    .rm-unique-page .spec-label { color: var(--rm-muted); }
+    .rm-unique-page .spec-value { font-weight: 700; color: var(--rm-ink); }
+
+    .rm-unique-page .product-footer {
+      margin-top: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 10px;
+      border-top: 1.5px dashed #E5D1BC;
+      margin-bottom: 12px;
+    }
+
+    .rm-unique-page .product-price {
+      font-size: 1.22rem;
+      font-weight: 700;
+      color: var(--rm-accent);
+    }
+
+    .rm-unique-page .stock-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .rm-unique-page .stock-ready {
+      background: #E4F2EA;
+      color: #2D6A4F;
+    }
+
+    .rm-unique-page .stock-limited {
+      background: #FDE8E8;
+      color: #B91C1C;
+    }
+
+    /* Tombol Squishy Empuk */
+    .rm-unique-page .btn-add-cart,
+    .rm-unique-page .qv-btn {
+      width: 100%;
+      background: var(--rm-accent);
+      color: #fff;
+      border: none;
+      border-radius: 14px;
+      padding: 11px 16px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 5px 14px rgba(214, 104, 78, 0.25);
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease;
+    }
+
+    .rm-unique-page .btn-add-cart:hover,
+    .rm-unique-page .qv-btn:hover {
+      background: var(--rm-accent-dark);
+      transform: translateY(-2px);
+    }
+
+    .rm-unique-page .btn-add-cart:active,
+    .rm-unique-page .qv-btn:active {
+      transform: scale(0.92, 1.08);
+    }
+
+    /* Info Section */
+    .rm-unique-page .info-section {
+      background: transparent;
+      padding: 32px 0 60px;
+    }
+
+    .rm-unique-page .info-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .rm-unique-page .info-card {
+      background: var(--rm-card);
+      border: 2px dashed var(--rm-stitch);
+      border-radius: 22px;
+      padding: 24px 20px;
+      text-align: center;
+      box-shadow: 0 0 0 5px var(--rm-card), 0 10px 22px rgba(59, 39, 28, 0.06);
+    }
+
+    .rm-unique-page .info-card h3 {
+      margin: 0 0 8px;
+      font-size: 1.15rem;
+    }
+
+    .rm-unique-page .info-card p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--rm-muted);
+    }
+
+    .info-emoji {
+      font-size: 2.1rem;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    /* Footer */
+    .rm-unique-page .site-footer {
+      background: var(--rm-soft);
+      border-top: 2px dashed var(--rm-stitch);
+      padding: 26px 0;
+      font-size: 0.88rem;
+    }
+
+    .rm-unique-page .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .rm-unique-page .footer-inner p {
+      margin: 4px 0 0;
+      color: var(--rm-muted);
+    }
+
+    /* Modal Quick-View & Simulasi Squish Dakron */
+    .qv-overlay,
+    .cert-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(45, 29, 20, 0.58);
+      backdrop-filter: blur(4px);
+      display: none;
       align-items: center;
       justify-content: center;
-      font-weight: bold;
-      border-radius: 8px;
-      font-size: 0.85rem;
+      padding: 16px;
+      z-index: 9995;
+      overflow-y: auto;
     }
-    .badge {
+
+    .qv-overlay.open,
+    .cert-overlay.open { display: flex; }
+
+    .qv-box {
+      position: relative;
+      width: min(670px, 96%);
+      background: var(--rm-card);
+      border: 2px dashed var(--rm-stitch);
+      box-shadow: 0 0 0 6px var(--rm-card), 0 24px 48px rgba(0, 0, 0, 0.22);
+      border-radius: 24px;
+      padding: 26px;
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 22px;
+      align-items: center;
+    }
+
+    .qv-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1.5px dashed var(--rm-stitch);
+      background: var(--rm-paper);
+      font-weight: 700;
+      cursor: pointer;
+      z-index: 5;
+    }
+
+    .qv-photo-wrap {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 2px dashed var(--rm-stitch);
+      background: var(--rm-soft);
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .qv-photo-wrap.squished {
+      transform: scale(0.88, 1.12);
+    }
+
+    .qv-photo-wrap img {
+      width: 100%;
+      height: 255px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .qv-hint {
+      display: block;
+      text-align: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 6px;
+      background: var(--rm-card);
+      color: var(--rm-accent);
+    }
+
+    .qv-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      background: var(--rm-paper);
+      border: 1px dashed var(--rm-stitch);
+      border-radius: 12px;
+      padding: 9px;
+      margin: 12px 0 16px;
+      font-size: 0.76rem;
+    }
+
+    .qv-meta-grid span { display: block; color: var(--rm-muted); }
+
+    .qv-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .qv-actions .qv-btn {
+      width: auto;
+      flex: 1;
+    }
+
+    /* ==========================================================================
+       MODAL SERTIFIKAT ADOPSI DIGITAL (SCRAPBOOK CERTIFICATE)
+       ========================================================================== */
+    .cert-modal-box {
+      position: relative;
+      width: min(860px, 98%);
+      background: var(--rm-card);
+      border: 2px dashed var(--rm-stitch);
+      box-shadow: 0 0 0 6px var(--rm-card), 0 24px 52px rgba(0, 0, 0, 0.25);
+      border-radius: 26px;
+      padding: 24px;
+      display: grid;
+      grid-template-columns: 0.9fr 1.15fr;
+      gap: 22px;
+      align-items: start;
+      margin: auto;
+    }
+
+    .cert-form-side h3 {
+      margin: 0 0 4px;
+      font-size: 1.45rem;
+      color: var(--rm-ink);
+    }
+
+    .cert-form-side p {
+      margin: 0 0 14px;
+      font-size: 0.83rem;
+      color: var(--rm-muted);
+    }
+
+    .cert-field {
+      margin-bottom: 12px;
+    }
+
+    .cert-field label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: var(--rm-ink);
+    }
+
+    .cert-input-row {
+      display: flex;
+      gap: 6px;
+    }
+
+    .cert-input,
+    .cert-select {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 12px;
+      border: 1.8px dashed var(--rm-stitch);
+      background: var(--rm-paper);
+      color: var(--rm-ink);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .cert-input:focus,
+    .cert-select:focus {
+      outline: none;
+      border-style: solid;
+      border-color: var(--rm-accent);
+    }
+
+    .btn-dice {
+      flex-shrink: 0;
+      background: var(--rm-soft);
+      border: 1.8px dashed var(--rm-stitch);
+      color: var(--rm-ink);
+      border-radius: 12px;
+      padding: 0 11px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .btn-dice:hover {
+      transform: scale(1.06);
+    }
+
+    .cert-btn-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .btn-cert-stamp {
+      background: var(--rm-accent);
+      color: #fff;
+      border: none;
+      border-radius: 14px;
+      padding: 11px 16px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 5px 14px rgba(214, 104, 78, 0.25);
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .btn-cert-stamp:hover {
+      background: var(--rm-accent-dark);
+      transform: translateY(-2px);
+    }
+
+    .btn-cert-download {
+      background: var(--rm-paper);
+      color: var(--rm-ink);
+      border: 2px dashed var(--rm-stitch);
+      border-radius: 14px;
+      padding: 10px 14px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .btn-cert-download:hover {
+      background: var(--rm-soft);
+      transform: translateY(-1px);
+    }
+
+    /* Pratinjau Kartu Sertifikat */
+    .cert-paper-card {
+      position: relative;
+      background-color: #FFFDF8;
+      background-image:
+        linear-gradient(rgba(201, 164, 133, 0.14) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(201, 164, 133, 0.14) 1px, transparent 1px);
+      background-size: 20px 20px;
+      border: 2.5px dashed var(--rm-stitch);
+      box-shadow: 0 0 0 6px #FFFDF8, 0 12px 26px rgba(59, 39, 28, 0.12);
+      border-radius: 20px;
+      padding: 20px 20px 18px;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .cert-washi-top {
+      position: absolute;
+      top: -9px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-1.5deg);
+      width: 110px;
+      height: 20px;
+      background: var(--rm-tape);
+    }
+
+    .cert-header-tag {
       display: inline-block;
-      background: #166534;
-      color: #86efac;
-      padding: 4px 10px;
-      border-radius: 99px;
-      font-size: 0.8rem;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--rm-accent);
+      background: var(--rm-paper);
+      border: 1px dashed var(--rm-stitch);
+      padding: 3px 12px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .cert-paper-card h4 {
+      margin: 0 0 2px;
+      font-size: 1.45rem;
+      color: var(--rm-ink);
+      font-family: 'Fredoka', cursive, sans-serif;
+    }
+
+    .cert-no {
+      font-size: 0.72rem;
+      color: var(--rm-muted);
+      font-weight: 700;
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .cert-polaroid {
+      width: 122px;
+      height: 122px;
+      margin: 0 auto 10px;
+      padding: 6px;
+      background: #fff;
+      border: 2px dashed var(--rm-stitch);
+      border-radius: 16px;
+      transform: rotate(-2deg);
+      box-shadow: 0 6px 14px rgba(59, 39, 28, 0.08);
+    }
+
+    .cert-polaroid img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 10px;
+      display: block;
+    }
+
+    .cert-declare {
+      font-size: 0.78rem;
+      color: var(--rm-muted);
+      margin: 0 0 2px;
+    }
+
+    .cert-nickname {
+      font-family: 'Fredoka', cursive, sans-serif;
+      font-size: 1.55rem;
+      color: var(--rm-accent);
+      line-height: 1.15;
+      margin: 0 0 2px;
+    }
+
+    .cert-model-sub {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--rm-ink);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .cert-adopter-box {
+      background: var(--rm-paper);
+      border: 1.5px dashed var(--rm-stitch);
+      border-radius: 12px;
+      padding: 8px 12px;
       margin-bottom: 10px;
+    }
+
+    .cert-adopter-name {
+      font-family: 'Fredoka', cursive, sans-serif;
+      font-size: 1.12rem;
+      color: var(--rm-ink);
+      display: block;
+    }
+
+    .cert-pledge-text {
+      font-size: 0.75rem;
+      font-style: italic;
+      color: var(--rm-muted);
+      margin: 2px 0 0;
+    }
+
+    .cert-footer-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      text-align: left;
+      padding-top: 8px;
+      border-top: 1px dashed var(--rm-stitch);
+      font-size: 0.72rem;
+      color: var(--rm-muted);
+    }
+
+    .cert-paw-stamp {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      border: 2.5px double var(--rm-accent);
+      color: var(--rm-accent);
+      font-weight: 800;
+      font-size: 0.56rem;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      transform: rotate(-12deg);
+      background: rgba(255, 253, 249, 0.9);
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .cert-paw-stamp.stamped-pop {
+      animation: stampThump 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes stampThump {
+      0% { transform: scale(2.1) rotate(-25deg); opacity: 0.3; }
+      65% { transform: scale(0.9) rotate(-10deg); opacity: 1; }
+      100% { transform: scale(1) rotate(-12deg); opacity: 1; }
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      background: var(--rm-card);
+      border: 2px dashed var(--rm-stitch);
+      border-radius: 20px;
+      padding: 36px 20px;
+      color: var(--rm-muted);
+      font-weight: 600;
+    }
+
+    /* Toast Notifikasi Fallback */
+    .rm-fallback-toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: var(--rm-ink);
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.3s ease;
+      z-index: 10000;
+    }
+
+    .rm-fallback-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 820px) {
+      .rm-unique-page .hero-box,
+      .rm-unique-page .info-grid,
+      .qv-box,
+      .cert-modal-box {
+        grid-template-columns: 1fr;
+      }
+      .rm-unique-page .hero-stats {
+        transform: none;
+      }
+      .craft-search { width: 100%; }
+      .mascot-swing-wrap {
+        width: 78px;
+        height: 84px;
+      }
+      .mascot-bubble {
+        bottom: 88px;
+        font-size: 0.72rem;
+      }
     }
   </style>
 </head>
-<body>
+<body class="rm-unique-page">
 
-  <!-- STEP 1: FORM ORDER -->
-  <div class="card" id="step-order">
-    <h2>Form Order & Pembayaran</h2>
-    <p class="sub">Isi detail pesanan di bawah untuk lanjut ke pembayaran.</p>
+  <!-- Progress Benang Wol -->
+  <div class="yarn-progress-track" aria-hidden="true">
+    <div class="yarn-progress-fill" id="yarnProgressFill"></div>
+  </div>
+  <button type="button" class="yarn-floating-ball" id="yarnScrollTop" title="Gulung ke atas">🧶</button>
 
-    <label>Nama Pemesan</label>
-    <input type="text" id="cust-name" placeholder="Contoh: Budi" required />
+  <!-- Maskot Boneka Rajut: Bisa Jalan, Waving, & Diangkat Gelantungan! -->
+  <div class="mascot-stage" id="mascotStage" aria-label="Maskot Boneka Doll Heaven">
+    <div class="mascot-actor is-walking" id="mascotActor" title="Angkat & seret aku pakai mouse!">
+      <div class="mascot-bubble visible" id="mascotBubble">Hai! Coba angkat &amp; seret aku pakai mouse~ 👋</div>
+      <div class="mascot-swing-wrap" id="mascotSwingWrap">
+        <div class="mascot-flip-wrap">
+          <svg viewBox="0 0 120 125" width="100%" height="100%">
+            <ellipse class="mascot-floor-shadow" cx="60" cy="116" rx="28" ry="6" fill="rgba(59, 39, 28, 0.16)"/>
 
-    <label>Pilih Paket Layanan</label>
-    <select id="package" onchange="updateTotal()">
-      <option value="50000">Paket Basic - Rp 50.000</option>
-      <option value="120000">Paket Standard - Rp 120.000</option>
-      <option value="250000">Paket Full / Premium - Rp 250.000</option>
-    </select>
+            <g class="mascot-foot-left">
+              <ellipse cx="46" cy="105" rx="11" ry="9" fill="#C98A55" stroke="#5C3D2E" stroke-width="2.5" stroke-dasharray="4 2"/>
+              <circle cx="46" cy="106" r="4" fill="#F5DEC7"/>
+            </g>
+            <g class="mascot-foot-right">
+              <ellipse cx="74" cy="105" rx="11" ry="9" fill="#C98A55" stroke="#5C3D2E" stroke-width="2.5" stroke-dasharray="4 2"/>
+              <circle cx="74" cy="106" r="4" fill="#F5DEC7"/>
+            </g>
 
-    <label>Jumlah (Qty)</label>
-    <input type="number" id="qty" value="1" min="1" onchange="updateTotal()" oninput="updateTotal()" />
+            <g class="mascot-body-group">
+              <circle cx="35" cy="28" r="13" fill="#D99B66" stroke="#5C3D2E" stroke-width="2.5" stroke-dasharray="4 2"/>
+              <circle cx="35" cy="28" r="6" fill="#F5DEC7"/>
+              <circle cx="85" cy="28" r="13" fill="#D99B66" stroke="#5C3D2E" stroke-width="2.5" stroke-dasharray="4 2"/>
+              <circle cx="85" cy="28" r="6" fill="#F5DEC7"/>
 
-    <label>Metode Pembayaran</label>
-    <select id="pay-method">
-      <option value="QRIS">QRIS (Semua E-Wallet & M-Banking)</option>
-      <option value="BCA">Transfer Bank BCA</option>
-      <option value="DANA">E-Wallet DANA / GoPay</option>
-    </select>
+              <ellipse cx="60" cy="82" rx="25" ry="22" fill="#D99B66" stroke="#5C3D2E" stroke-width="2.5" stroke-dasharray="5 3"/>
+              <ellipse cx="60" cy="84" rx="14" ry="13" fill="#F5DEC7"/>
 
-    <label>Catatan (Opsional)</label>
-    <textarea id="notes" rows="2" placeholder="Tulis request atau detail tambahan..."></textarea>
+              <g class="mascot-paw-left">
+                <ellipse cx="33" cy="76" rx="8" ry="13" transform="rotate(22 33 76)" fill="#D99B66" stroke="#5C3D2E" stroke-width="2.5" stroke-dasharray="4 2"/>
+              </g>
 
-    <div class="total-box">
-      <span>Total Bayar</span>
-      <span class="total-price" id="display-total">Rp 50.000</span>
+              <g class="mascot-paw-wave">
+                <ellipse cx="88" cy="74" rx="8" ry="14" transform="rotate(-24 88 74)" fill="#D99B66" stroke="#5C3D2E" stroke-width="2.5" stroke-dasharray="4 2"/>
+                <circle cx="91" cy="66" r="3.5" fill="#F5DEC7"/>
+              </g>
+
+              <path d="M40 64 Q60 72 80 64" fill="none" stroke="var(--rm-accent)" stroke-width="8" stroke-linecap="round"/>
+              <path d="M40 64 Q60 72 80 64" fill="none" stroke="#FFFDF9" stroke-width="1.8" stroke-dasharray="3 3"/>
+              <rect x="65" y="65" width="8" height="16" rx="3" fill="var(--rm-accent)" stroke="#5C3D2E" stroke-width="1.5"/>
+
+              <circle cx="60" cy="44" r="27" fill="#D99B66" stroke="#5C3D2E" stroke-width="2.5" stroke-dasharray="5 3"/>
+              <ellipse cx="60" cy="51" rx="11" ry="8" fill="#F8E5D2"/>
+
+              <g id="mascotEyesNormal">
+                <circle cx="49" cy="43" r="3.6" fill="#231915"/>
+                <circle cx="48" cy="41.8" r="1.2" fill="#FFFFFF"/>
+                <circle cx="71" cy="43" r="3.6" fill="#231915"/>
+                <circle cx="70" cy="41.8" r="1.2" fill="#FFFFFF"/>
+              </g>
+
+              <g id="mascotEyesGrabbed" style="display:none;">
+                <path d="M45 40 L52 43 L45 46" fill="none" stroke="#231915" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M75 40 L68 43 L75 46" fill="none" stroke="#231915" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+              </g>
+
+              <ellipse cx="43" cy="49" rx="4.5" ry="2.6" fill="#F49797" opacity="0.85"/>
+              <ellipse cx="77" cy="49" rx="4.5" ry="2.6" fill="#F49797" opacity="0.85"/>
+
+              <ellipse cx="60" cy="48.5" rx="3.4" ry="2.3" fill="#4E3122"/>
+              <path id="mascotMouthNormal" d="M60 51 L60 54.5 M56 54 Q60 57.5 64 54" fill="none" stroke="#4E3122" stroke-width="1.8" stroke-linecap="round"/>
+              <ellipse id="mascotMouthGrabbed" cx="60" cy="54.5" rx="2.6" ry="3.2" fill="#C95B5B" style="display:none;"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="site-topbar"></div>
+
+  <!-- Header Toko -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="44" height="44">
+            <circle cx="32" cy="32" r="26" fill="#E69A7E"/>
+            <path d="M12 24 C24 14, 44 18, 54 28" fill="none" stroke="#FFF8F3" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M10 34 C24 24, 46 28, 56 38" fill="none" stroke="#FFF8F3" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M14 44 C26 36, 42 38, 50 48" fill="none" stroke="#FFF8F3" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M22 10 C32 22, 28 42, 20 54" fill="none" stroke="#C96F50" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M36 8 C44 22, 40 42, 32 56" fill="none" stroke="#C96F50" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M52 46 Q60 52 54 58" fill="none" stroke="#C96F50" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">Doll Heaven</h1>
+          <p class="brand-subtitle">Katalog Resmi Boneka Rajut Handmade</p>
+        </div>
+      </div>
+
+      <div class="header-badges">
+        <span class="badge">✨ 100% Buatan Tangan</span>
+        <span class="badge">🧶 Benang Katun Susu</span>
+        <button type="button" class="btn-open-cert-header" id="btnOpenCertHeader">📜 Sertifikat Adopsi</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Banner Utama -->
+  <section class="hero">
+    <div class="container hero-box">
+      <div class="hero-tape" aria-hidden="true"></div>
+      <div class="hero-content">
+        <span class="hero-tag">KOLEKSI KATALOG TERBARU</span>
+        <h2>Kehangatan di Setiap Simpul Rajutan</h2>
+        <p>
+          Selamat datang di etalase digital Doll Heaven. Setiap boneka amigurumi dirajut satu per satu
+          dengan penuh ketelitian menggunakan benang katun susu pilihan, lengkap dengan
+          <strong>Sertifikat Adopsi Digital</strong> untuk teman barumu.
+        </p>
+
+        <!-- Pemilih Nuansa Benang Studio -->
+        <div class="yarn-mood-bar">
+          <span>🎨 Ganti Nuansa Benang:</span>
+          <button type="button" class="mood-btn active" data-accent="#D6684E" data-dark="#B64F37" data-paper="#FAF4EC" style="background:#D6684E" title="Terracotta Milk"></button>
+          <button type="button" class="mood-btn" data-accent="#5E8C75" data-dark="#466E5A" data-paper="#F2F8F4" style="background:#5E8C75" title="Matcha Sage"></button>
+          <button type="button" class="mood-btn" data-accent="#D16B8E" data-dark="#AE4E70" data-paper="#FDF3F7" style="background:#D16B8E" title="Berry Cream"></button>
+          <button type="button" class="mood-btn" data-accent="#6B7DB3" data-dark="#506092" data-paper="#F3F5FB" style="background:#6B7DB3" title="Lavender Wool"></button>
+        </div>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat-item">
+          <span class="stat-number" id="stat-total-model">8</span>
+          <span class="stat-label">Model Pilihan</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">5 Ply</span>
+          <span class="stat-label">Katun Lembut</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">Gratis</span>
+          <span class="stat-label">Akta Adopsi</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Katalog Produk -->
+  <main class="container main-section">
+    <div class="section-heading">
+      <h2>Daftar Katalog Boneka Rajut</h2>
+      <p>Klik foto boneka untuk intip detail &amp; tes keempukan, lalu tambahkan ke keranjang untuk membuat Sertifikat Adopsi Digital.</p>
     </div>
 
-    <button onclick="goToPayment()">Lanjut Bayar</button>
-  </div>
-
-  <!-- STEP 2: HALAMAN PEMBAYARAN -->
-  <div class="card hidden" id="step-pay">
-    <h2>Selesaikan Pembayaran</h2>
-    <p class="sub" id="inv-id">Invoice #INV-001</p>
-
-    <div class="total-box">
-      <span>Tagihan</span>
-      <span class="total-price" id="pay-amount">Rp 50.000</span>
+    <div class="craft-toolbar">
+      <div class="craft-tabs" id="craft-tabs">
+        <button type="button" class="craft-chip active" data-cat="all">✨ Semua</button>
+      </div>
+      <input type="search" id="craft-search" class="craft-search" placeholder="Cari nama atau kode boneka...">
     </div>
 
-    <div class="pay-info" id="pay-details"></div>
+    <div id="catalog-grid" class="catalog-grid"></div>
+  </main>
 
-    <button onclick="confirmPayment()">Saya Sudah Bayar</button>
-    <button class="btn-secondary" onclick="backToOrder()">Ubah Pesanan</button>
+  <!-- Informasi Bahan & Perawatan -->
+  <section class="info-section">
+    <div class="container">
+      <div class="section-heading">
+        <h2>Standar Kualitas &amp; Perawatan</h2>
+        <p>Detail material yang kami gunakan agar boneka tetap lembut dan awet bertahun-tahun.</p>
+      </div>
+
+      <div class="info-grid">
+        <div class="info-card">
+          <span class="info-emoji">🧶</span>
+          <h3>Material Benang Premium</h3>
+          <p>Menggunakan benang Milk Cotton (katun susu) 5 ply yang halus di kulit, tidak mudah berbulu, serta berwarna pastel natural.</p>
+        </div>
+        <div class="info-card">
+          <span class="info-emoji">🛡️</span>
+          <h3>Keamanan Mata Boneka</h3>
+          <p>Menggunakan safety eyes pengunci ganda dari bagian dalam atau sulaman benang khusus untuk varian bayi di bawah 3 tahun.</p>
+        </div>
+        <div class="info-card">
+          <span class="info-emoji">📜</span>
+          <h3>Sertifikat Adopsi Digital</h3>
+          <p>Setiap boneka yang diadopsi mendapatkan akta digital berisi nama panggilan pilihanmu dan stempel resmi Doll Heaven Studio.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong class="footer-brand">Doll Heaven Studio</strong>
+        <p>Jl. Melati Rajut No. 24, Bandung — Jam Operasional: Senin–Sabtu, 09.00–17.00 WIB</p>
+      </div>
+      <div>
+        <p>Simulasi Toko Online &amp; QRIS &bull; <span id="current-year"></span></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal Intip Detail & Tes Keempukan -->
+  <div class="qv-overlay" id="qv-overlay" aria-hidden="true">
+    <div class="qv-box">
+      <button type="button" class="qv-close" id="qv-close" aria-label="Tutup">✕</button>
+      <div class="qv-photo-wrap" id="qv-photo-wrap">
+        <img id="qv-img" src="" alt="">
+        <span class="qv-hint" id="qv-hint">👆 Klik boneka untuk tes keempukan dakron!</span>
+      </div>
+      <div>
+        <span class="badge" id="qv-cat">Kategori</span>
+        <h3 id="qv-title" style="margin:8px 0 4px;font-size:1.5rem;">Nama</h3>
+        <small id="qv-code" style="color:var(--rm-muted);display:block;margin-bottom:8px;">Kode</small>
+        <p id="qv-desc" style="font-size:0.88rem;color:var(--rm-muted);margin:0;"></p>
+        <div class="qv-meta-grid">
+          <div><span>Tinggi</span><strong id="qv-height">-</strong></div>
+          <div><span>Material</span><strong id="qv-material">-</strong></div>
+          <div><span>Status</span><strong id="qv-status">-</strong></div>
+        </div>
+        <div class="qv-actions">
+          <span class="product-price" id="qv-price" style="font-size:1.4rem;">Rp 0</span>
+          <button type="button" class="qv-btn" id="qv-add-btn">+ Adopsi ke Keranjang</button>
+        </div>
+      </div>
+    </div>
   </div>
 
-  <!-- STEP 3: STRUK LUNAS -->
-  <div class="card hidden" id="step-done" style="text-align: center;">
-    <span class="badge">Pembayaran Dikonfirmasi</span>
-    <h2>Terima Kasih!</h2>
-    <p class="sub" id="receipt-text"></p>
-    <button onclick="location.reload()">Buat Order Baru</button>
+  <!-- Modal Sertifikat Adopsi Digital -->
+  <div class="cert-overlay" id="cert-overlay" aria-hidden="true">
+    <div class="cert-modal-box">
+      <button type="button" class="qv-close" id="cert-close" aria-label="Tutup">✕</button>
+
+      <!-- Form Kustomisasi Sertifikat -->
+      <div class="cert-form-side">
+        <h3>📜 Sertifikat Adopsi Digital</h3>
+        <p>Beri nama panggilan lucu untuk boneka barumu, lalu cap &amp; simpan sertifikatnya!</p>
+
+        <div class="cert-field">
+          <label for="certDollSelect">Pilih Boneka yang Diadopsi</label>
+          <select id="certDollSelect" class="cert-select"></select>
+        </div>
+
+        <div class="cert-field">
+          <label for="certNicknameInput">Nama Panggilan Boneka</label>
+          <div class="cert-input-row">
+            <input type="text" id="certNicknameInput" class="cert-input" maxlength="22" placeholder="Contoh: Mochi / Boba">
+            <button type="button" class="btn-dice" id="btnRandomNickname" title="Acak nama lucu">🎲 Acak</button>
+          </div>
+        </div>
+
+        <div class="cert-field">
+          <label for="certAdopterInput">Nama Orang Tua Asuh (Kamu)</label>
+          <input type="text" id="certAdopterInput" class="cert-input" maxlength="26" placeholder="Contoh: Kak Alya">
+        </div>
+
+        <div class="cert-field">
+          <label for="certPledgeSelect">Janji Kasih Sayang</label>
+          <select id="certPledgeSelect" class="cert-select">
+            <option value="Janji selalu menemani di meja belajar & saat tidur.">Janji selalu menemani di meja belajar &amp; saat tidur.</option>
+            <option value="Janji dipeluk setiap hari dan dirawat penuh cinta.">Janji dipeluk setiap hari dan dirawat penuh cinta.</option>
+            <option value="Janji diajak foto bareng dan tidak pernah dilupakan.">Janji diajak foto bareng dan tidak pernah dilupakan.</option>
+          </select>
+        </div>
+
+        <div class="cert-btn-group">
+          <button type="button" class="btn-cert-stamp" id="btnStampCertificate">🐾 Cap Stempel Resmi Adopsi</button>
+          <button type="button" class="btn-cert-download" id="btnDownloadCertificate">📥 Simpan Sertifikat (PNG)</button>
+        </div>
+      </div>
+
+      <!-- Pratinjau Visual Sertifikat Scrapbook -->
+      <div class="cert-paper-card" id="certPaperCard">
+        <div class="cert-washi-top" aria-hidden="true"></div>
+        <span class="cert-header-tag">DOLL HEAVEN STUDIO &bull; OFFICIAL ADOPTION</span>
+        <h4>Akta Adopsi Boneka Rajut</h4>
+        <span class="cert-no" id="certPreviewId">No. Registrasi: DH-2026-0108</span>
+
+        <div class="cert-polaroid">
+          <img id="certPreviewImg" src="" alt="Foto Boneka">
+        </div>
+
+        <p class="cert-declare">Dengan penuh kehangatan menyatakan bahwa boneka ini bernama:</p>
+        <div class="cert-nickname" id="certPreviewNickname">Mochi</div>
+        <span class="cert-model-sub" id="certPreviewModel">Varian: Barnaby Beruang Madu (RM-01)</span>
+
+        <div class="cert-adopter-box">
+          <span style="font-size:0.7rem;color:var(--rm-muted);">Telah resmi diadopsi oleh:</span>
+          <strong class="cert-adopter-name" id="certPreviewAdopter">Sahabat Doll Heaven</strong>
+          <p class="cert-pledge-text" id="certPreviewPledge">"Janji selalu menemani di meja belajar &amp; saat tidur."</p>
+        </div>
+
+        <div class="cert-footer-row">
+          <div>
+            <div><strong>Tanggal Adopsi:</strong> <span id="certPreviewDate">-</span></div>
+            <div><strong>Material:</strong> 100% Handmade Milk Cotton</div>
+          </div>
+          <div class="cert-paw-stamp" id="certPawStamp">
+            <span style="font-size:1.35rem;line-height:1;">🐾</span>
+            <span>SAH ADOPSI</span>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 
+  <div class="rm-fallback-toast" id="rm-fallback-toast"></div>
+
+  <script src="app.js"></script>
   <script>
-    const formatRp = (num) => "Rp " + num.toLocaleString("id-ID");
+    /* Cadangan otomatis jika index.html dibuka secara lokal tanpa file app.js di folder yang sama */
+    if (!window.RMStore) {
+      (function () {
+        const makeSvgImg = (emoji, bg) =>
+          "data:image/svg+xml;utf8," +
+          encodeURIComponent(
+            `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 220"><rect width="300" height="220" fill="bg"/><circlecx="150"cy="110"r="68"fill="#FFFDF9"stroke="#C9A485"stroke-width="3"stroke-dasharray="64"/><textx="150"y="132"font-size="72"text-anchor="middle">{emoji}</text></svg>`
+          );
 
-    function getTotal() {
-      const price = parseInt(document.getElementById("package").value) || 0;
-      const qty = Math.max(1, parseInt(document.getElementById("qty").value) || 1);
-      return price * qty;
+        let localCart = JSON.parse(localStorage.getItem("rm_fallback_cart") || "[]");
+        const listeners = [];
+
+        window.RMStore = {
+          catalogProducts: [
+            { code: "RM-01", category: "Beruang", name: "Barnaby Beruang Madu", description: "Beruang rajut lembut berwarna karamel dengan syal mini hangat.", height: "16 cm", material: "Milk Cotton 5 Ply", price: "Rp 68.000", status: "Siap Kirim", isLimited: false, image: makeSvgImg("🧸", "#F7E6D4") },
+            { code: "RM-02", category: "Kelinci", name: "Mimi Kelinci Stroberi", description: "Kelinci pastel bertelinga panjang yang empuk untuk hadiah spesial.", height: "18 cm", material: "Milk Cotton 5 Ply", price: "Rp 75.000", status: "Stok Terbatas", isLimited: true, image: makeSvgImg("🐰", "#FCE4EC") },
+            { code: "RM-03", category: "Kucing", name: "Oreo Kucing Belang", description: "Teman meja belajar yang menggemaskan dengan isian dakron Grade A.", height: "15 cm", material: "Milk Cotton 5 Ply", price: "Rp 70.000", status: "Siap Kirim", isLimited: false, image: makeSvgImg("🐱", "#EFEBE9") },
+            { code: "RM-04", category: "Gantungan", name: "Piko Gurita Mini", description: "Gantungan kunci gurita mungil yang cocok untuk tas kampus.", height: "9 cm", material: "Milk Cotton 5 Ply", price: "Rp 45.000", status: "Siap Kirim", isLimited: false, image: makeSvgImg("🐙", "#E8EAF6") },
+            { code: "RM-05", category: "Hewan Lucu", name: "Kwek Bebek Topi Kodok", description: "Bebek kuning ceria lengkap dengan topi kodok rajut lepas-pasang.", height: "14 cm", material: "Milk Cotton 5 Ply", price: "Rp 72.000", status: "Stok Terbatas", isLimited: true, image: makeSvgImg("🐤", "#FFF9C4") },
+            { code: "RM-06", category: "Dino", name: "Boba Dino Pastel", description: "Dinosaurus hijau sage ramah anak dengan sulaman mata aman.", height: "17 cm", material: "Milk Cotton 5 Ply", price: "Rp 78.000", status: "Siap Kirim", isLimited: false, image: makeSvgImg("🦕", "#E0F2F1") },
+            { code: "RM-07", category: "Gantungan", name: "Matcha Katak Mengantuk", description: "Gantungan kunci katak kecil berwarna hijau teh susu.", height: "8 cm", material: "Milk Cotton 5 Ply", price: "Rp 42.000", status: "Siap Kirim", isLimited: false, image: makeSvgImg("🐸", "#E8F5E9") },
+            { code: "RM-08", category: "Hewan Lucu", name: "Luna Paus Biru", description: "Paus rajut lembut tanpa bagian plastik keras, aman untuk balita.", height: "11 cm", material: "Milk Cotton 5 Ply", price: "Rp 48.000", status: "Siap Kirim", isLimited: false, image: makeSvgImg("🐳", "#E1F5FE") }
+          ],
+          escapeHtml: (str) => String(str || "").replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m])),
+          getCart: () => localCart,
+          addToCart: (code, qty) => {
+            const found = localCart.find((i) => i.code === code);
+            if (found) found.qty += qty;
+            else localCart.push({ code, qty });
+            localStorage.setItem("rm_fallback_cart", JSON.stringify(localCart));
+            window.RMStore.renderTopbar("katalog");
+            listeners.forEach((fn) => fn());
+          },
+          renderTopbar: () => {
+            const el = document.getElementById("site-topbar");
+            if (!el) return;
+            const count = localCart.reduce((s, i) => s + i.qty, 0);
+            el.innerHTML =
+              '<div>' +
+              '  <strong>🧶 Doll Heaven Studio</strong>' +
+              '  <nav style="display:flex;gap:8px;align-items:center;">' +
+              '    <a href="#catalog-grid" class="active">Katalog</a>' +
+              '    <a href="keranjang.html">Keranjang (' + count + ')</a>' +
+              '  </nav>' +
+              '</div>';
+          },
+          showToast: (msg) => {
+            const t = document.getElementById("rm-fallback-toast");
+            if (!t) return;
+            t.textContent = "🧶 " + msg;
+            t.classList.add("show");
+            setTimeout(() => t.classList.remove("show"), 2400);
+          },
+          onRealtimeUpdate: (fn) => listeners.push(fn)
+        };
+      })();
     }
 
-    function updateTotal() {
-      document.getElementById("display-total").innerText = formatRp(getTotal());
-    }
+    (function () {
+      const store = window.RMStore;
 
-    function goToPayment() {
-      const name = document.getElementById("cust-name").value.trim();
-      if (!name) {
-        alert("Isi nama pemesan dulu ya!");
-        return;
+      function syncBrandInTopbar() {
+        const topbarEl = document.getElementById("site-topbar");
+        if (!topbarEl) return;
+        const walker = document.createTreeWalker(topbarEl, NodeFilter.SHOW_TEXT, null, false);
+        let node;
+        while ((node = walker.nextNode())) {
+          if (node.nodeValue && /Rajut\s?Manis/i.test(node.nodeValue)) {
+            node.nodeValue = node.nodeValue.replace(/Rajut\s?Manis/gi, "Doll Heaven");
+          }
+        }
       }
 
-      const method = document.getElementById("pay-method").value;
-      const total = formatRp(getTotal());
-      const invCode = "INV-" + Math.floor(1000 + Math.random() * 9000);
+      store.renderTopbar("katalog");
+      syncBrandInTopbar();
 
-      document.getElementById("inv-id").innerText = `Invoice #${invCode} • a.n. ${name}`;
-      document.getElementById("pay-amount").innerText = total;
+      /* ======================================================================
+         ANIMASI MASKOT: JALAN-JALAN, WAVING, & BISA DIANGKAT GELANTUNGAN
+         ====================================================================== */
+      const mascotStage = document.getElementById("mascotStage");
+      const mascotActor = document.getElementById("mascotActor");
+      const mascotSwingWrap = document.getElementById("mascotSwingWrap");
+      const mascotBubble = document.getElementById("mascotBubble");
+      const eyesNormal = document.getElementById("mascotEyesNormal");
+      const eyesGrabbed = document.getElementById("mascotEyesGrabbed");
+      const mouthNormal = document.getElementById("mascotMouthNormal");
+      const mouthGrabbed = document.getElementById("mascotMouthGrabbed");
 
-      const box = document.getElementById("pay-details");
-      if (method === "QRIS") {
-        box.innerHTML = `
-          <div>Scan QRIS di bawah ini:</div>
-          <div class="qr-placeholder">[ QR CODE ]</div>
-          <small style="color:#a1a1aa">Otomatis terdeteksi semua aplikasi bank & e-wallet</small>
-        `;
-      } else if (method === "BCA") {
-        box.innerHTML = `
-          <div>Transfer ke Rekening BCA:</div>
-          <h3 style="margin:8px 0; letter-spacing:1px;">1234 5678 90</h3>
-          <div style="font-size:0.85rem; color:#a1a1aa;">a.n. Nama Kamu</div>
-        `;
-      } else {
-        box.innerHTML = `
-          <div>Kirim ke Nomor DANA / GoPay:</div>
-          <h3 style="margin:8px 0; letter-spacing:1px;">0812-3456-7890</h3>
-          <div style="font-size:0.85rem; color:#a1a1aa;">a.n. Nama Kamu</div>
-        `;
+      const mascotPhrases = [
+        "Hai! Coba angkat & seret aku pakai mouse~ 👋🧸",
+        "Klik adopsi buat dapet Sertifikat Adopsi Digital! 📜",
+        "100% dirajut tangan dengan benang katun susu! 🧶",
+        "Yuk adopsi satu boneka favoritmu! 💕"
+      ];
+
+      const grabPhrases = [
+        "Weee! Aku diangkat gelantungan! 🧸✨",
+        "Hihi geli! Ayun-ayun di udara~ ☁️",
+        "Asyik terbang di atas katalog Doll Heaven! 🚀",
+        "Hati-hati ya, isianku dakron Grade A lho~ 🐾"
+      ];
+
+      let mascotX = 0;
+      let mascotY = 0;
+      let mascotDir = 1;
+      let isWaving = false;
+      let isGrabbed = false;
+      let isFalling = false;
+      let waveTimer = null;
+      let phraseIndex = 0;
+      let grabPhraseIndex = 0;
+
+      let swingAngle = 0;
+      let swingVel = 0;
+      let fallVel = 0;
+      let lastPointerX = 0;
+
+      function setGrabbedExpression(grabbed) {
+        if (eyesNormal) eyesNormal.style.display = grabbed ? "none" : "block";
+        if (eyesGrabbed) eyesGrabbed.style.display = grabbed ? "block" : "none";
+        if (mouthNormal) mouthNormal.style.display = grabbed ? "none" : "block";
+        if (mouthGrabbed) mouthGrabbed.style.display = grabbed ? "block" : "none";
       }
 
-      document.getElementById("step-order").classList.add("hidden");
-      document.getElementById("step-pay").classList.remove("hidden");
-    }
+      function updateBubblePlacement() {
+        if (!mascotBubble || !mascotStage) return;
+        const rect = mascotStage.getBoundingClientRect();
+        if (rect.top < 115) {
+          mascotBubble.classList.add("bubble-below");
+        } else {
+          mascotBubble.classList.remove("bubble-below");
+        }
+      }
 
-    function backToOrder() {
-      document.getElementById("step-pay").classList.add("hidden");
-      document.getElementById("step-order").classList.remove("hidden");
-    }
+      function sayMascot(text, duration) {
+        if (!mascotBubble) return;
+        updateBubblePlacement();
+        mascotBubble.textContent = text;
+        mascotBubble.classList.add("visible");
+        clearTimeout(mascotBubble._hideTimeout);
+        if (duration > 0) {
+          mascotBubble._hideTimeout = setTimeout(function () {
+            if (!isGrabbed) {
+              mascotBubble.classList.remove("visible");
+            }
+          }, duration);
+        }
+      }
 
-    function confirmPayment() {
-      const name = document.getElementById("cust-name").value;
-      const pkgText = document.getElementById("package").selectedOptions[0].text;
-      const qty = document.getElementById("qty").value;
-      const total = formatRp(getTotal());
+      function triggerWave(customText, duration) {
+        if (!mascotActor || isGrabbed || isFalling) return;
+        isWaving = true;
+        mascotActor.classList.remove("is-walking");
+        mascotActor.classList.add("is-waving");
 
-      document.getElementById("receipt-text").innerHTML = `
-        Pesanan atas nama <b>${name}</b> (${qty}x ${pkgText}) sebesar <b>${total}</b> telah tercatat.
-      `;
-      document.getElementById("step-pay").classList.add("hidden");
-      document.getElementById("step-done").classList.remove("hidden");
-    }
+        const msg = customText || mascotPhrases[phraseIndex % mascotPhrases.length];
+        if (!customText) phraseIndex += 1;
+        sayMascot(msg, duration || 3000);
+
+        clearTimeout(waveTimer);
+        waveTimer = setTimeout(function () {
+          isWaving = false;
+          if (!isGrabbed && !isFalling) {
+            mascotActor.classList.remove("is-waving");
+            mascotActor.classList.add("is-walking");
+          }
+        }, duration || 3000);
+      }
+
+      let pointerDown = false;
+      let hasDragged = false;
+      let downX = 0;
+      let downY = 0;
+
+      if (mascotActor) {
+        mascotActor.addEventListener("pointerdown", function (e) {
+          e.preventDefault();
+          pointerDown = true;
+          hasDragged = false;
+          downX = e.clientX;
+          downY = e.clientY;
+          lastPointerX = e.clientX;
+          if (mascotActor.setPointerCapture) {
+            mascotActor.setPointerCapture(e.pointerId);
+          }
+        });
+
+        window.addEventListener("pointermove", function (e) {
+          if (!pointerDown) return;
+
+          const moveDist = Math.hypot(e.clientX - downX, e.clientY - downY);
+          if (!hasDragged && moveDist > 5) {
+            hasDragged = true;
+            isGrabbed = true;
+            isWaving = false;
+            isFalling = false;
+            clearTimeout(waveTimer);
+
+            mascotActor.classList.remove("is-walking", "is-waving", "squish-hop", "squish-land");
+            mascotActor.classList.add("is-grabbed");
+            setGrabbedExpression(true);
+
+            const gMsg = grabPhrases[grabPhraseIndex % grabPhrases.length];
+            grabPhraseIndex += 1;
+            sayMascot(gMsg, 0);
+          }
+
+          if (isGrabbed) {
+            const stageW = mascotSwingWrap ? mascotSwingWrap.offsetWidth : 92;
+            const stageH = mascotSwingWrap ? mascotSwingWrap.offsetHeight : 98;
+            const pinchOffsetX = stageW * 0.5;
+            const pinchOffsetY = 18;
+
+            const baseLeft = 24;
+            const baseBottom = 10;
+            const baseTop = window.innerHeight - baseBottom - stageH;
+
+            let nextX = e.clientX - baseLeft - pinchOffsetX;
+            let nextY = e.clientY - baseTop - pinchOffsetY;
+
+            const minX = -baseLeft + 6;
+            const maxX = window.innerWidth - baseLeft - stageW - 6;
+            const minY = -baseTop + 8;
+            const maxY = 0;
+
+            mascotX = Math.max(minX, Math.min(maxX, nextX));
+            mascotY = Math.max(minY, Math.min(maxY, nextY));
+
+            const vx = e.clientX - lastPointerX;
+            swingVel += -vx * 0.22;
+            swingVel = Math.max(-18, Math.min(18, swingVel));
+            lastPointerX = e.clientX;
+
+            updateBubblePlacement();
+          }
+        });
+
+        function releaseMascot(e) {
+          if (!pointerDown) return;
+          pointerDown = false;
+          if (mascotActor.releasePointerCapture && e && e.pointerId !== undefined) {
+            try { mascotActor.releasePointerCapture(e.pointerId); } catch (_) {}
+          }
+
+          if (isGrabbed) {
+            isGrabbed = false;
+            mascotActor.classList.remove("is-grabbed");
+            setGrabbedExpression(false);
+
+            if (mascotY < -4) {
+              isFalling = true;
+              fallVel = 0;
+              sayMascot("Wushhh~ mendarat! 🐾", 1800);
+            } else {
+              mascotY = 0;
+              mascotActor.classList.add("is-walking");
+              sayMascot("Makasih udah diangkat! 🧸💕", 2400);
+            }
+          } else if (!hasDragged) {
+            mascotActor.classList.add("squish-hop");
+            setTimeout(function () {
+              mascotActor.classList.remove("squish-hop");
+            }, 260);
+            triggerWave("Hehe geli! Coba seret & angkat aku ke atas~ 👋🧸", 3200);
+          }
+        }
+
+        window.addEventListener("pointerup", releaseMascot);
+        window.addEventListener("pointercancel", releaseMascot);
+
+        mascotActor.addEventListener("mouseenter", function () {
+          if (!isWaving && !isGrabbed && !isFalling) {
+            triggerWave("Hai! Angkat aku pakai mouse yuk~ 👋✨", 2800);
+          }
+        });
+      }
+
+      let walkTick = 0;
+      function animateMascotLoop() {
+        const springK = 0.085;
+        const damping = 0.88;
+        const springForce = -springK * swingAngle;
+        swingVel = (swingVel + springForce) * damping;
+        swingAngle += swingVel;
+        swingAngle = Math.max(-42, Math.min(42, swingAngle));
+
+        if (mascotSwingWrap) {
+          mascotSwingWrap.style.transform = "rotate(" + swingAngle.toFixed(2) + "deg)";
+        }
+
+        if (isFalling) {
+          fallVel += 0.95;
+          mascotY += fallVel;
+          if (mascotY >= 0) {
+            mascotY = 0;
+            isFalling = false;
+            fallVel = 0;
+            swingVel += (Math.random() > 0.5 ? 1 : -1) * 4;
+
+            if (mascotActor) {
+              mascotActor.classList.add("squish-land");
+              setTimeout(function () {
+                if (mascotActor) {
+                  mascotActor.classList.remove("squish-land");
+                  if (!isGrabbed) mascotActor.classList.add("is-walking");
+                }
+              }, 260);
+            }
+          }
+        }
+
+        if (!isGrabbed && !isFalling && !isWaving && mascotStage && mascotActor) {
+          const maxWalkX = Math.max(80, Math.min(window.innerWidth - 190, 440));
+          mascotX += 0.65 * mascotDir;
+          walkTick += 1;
+
+          if (mascotX >= maxWalkX) {
+            mascotX = maxWalkX;
+            mascotDir = -1;
+            mascotActor.classList.add("facing-left");
+          } else if (mascotX <= 0) {
+            mascotX = 0;
+            mascotDir = 1;
+            mascotActor.classList.remove("facing-left");
+          }
+
+          if (walkTick % 450 === 0) {
+            triggerWave();
+          }
+        }
+
+        if (mascotStage) {
+          mascotStage.style.transform = "translate3d(" + mascotX.toFixed(1) + "px, " + mascotY.toFixed(1) + "px, 0)";
+        }
+
+        requestAnimationFrame(animateMascotLoop);
+      }
+
+      setTimeout(function () {
+        triggerWave("Halo! Coba angkat & seret aku pakai mouse~ 👋", 3600);
+      }, 900);
+
+      requestAnimationFrame(animateMascotLoop);
+
+      /* ======================================================================
+         SERTIFIKAT ADOPSI DIGITAL
+         ====================================================================== */
+      const certOverlay = document.getElementById("cert-overlay");
+      const certDollSelect = document.getElementById("certDollSelect");
+      const certNicknameInput = document.getElementById("certNicknameInput");
+      const certAdopterInput = document.getElementById("certAdopterInput");
+      const certPledgeSelect = document.getElementById("certPledgeSelect");
+
+      const certPreviewId = document.getElementById("certPreviewId");
+      const certPreviewImg = document.getElementById("certPreviewImg");
+      const certPreviewNickname = document.getElementById("certPreviewNickname");
+      const certPreviewModel = document.getElementById("certPreviewModel");
+      const certPreviewAdopter = document.getElementById("certPreviewAdopter");
+      const certPreviewPledge = document.getElementById("certPreviewPledge");
+      const certPreviewDate = document.getElementById("certPreviewDate");
+      const certPawStamp = document.getElementById("certPawStamp");
+
+      const cuteNicknames = [
+        "Mochi", "Boba", "Cinnamon", "Pudding", "Matcha",
+        "Choco", "Pipi", "Koko", "Dango", "Milky", "Yuzu", "Taro"
+      ];
+
+      let currentCertRegNo = "DH-" + new Date().getFullYear() + "-" + Math.floor(1000 + Math.random() * 9000);
+
+      function formatIndoDate(dateObj) {
+        const months = [
+          "Januari", "Februari", "Maret", "April", "Mei", "Juni",
+          "Juli", "Agustus", "September", "Oktober", "November", "Desember"
+        ];
+        return dateObj.getDate() + " " + months[dateObj.getMonth()] + " " + dateObj.getFullYear();
+      }
+
+      function populateCertDollOptions() {
+        if (!certDollSelect) return;
+        certDollSelect.innerHTML = store.catalogProducts.map(function (p) {
+          return '<option value="' + store.escapeHtml(p.code) + '">' + store.escapeHtml(p.name) + ' (' + store.escapeHtml(p.code) + ')</option>';
+        }).join("");
+      }
+
+      function updateCertificatePreview() {
+        const selectedCode = certDollSelect.value || (store.catalogProducts[0] && store.catalogProducts[0].code);
+        const doll = store.catalogProducts.find(function (p) { return p.code === selectedCode; }) || store.catalogProducts[0];
+        if (!doll) return;
+
+        const nickname = certNicknameInput.value.trim() || "Mochi";
+        const adopter = certAdopterInput.value.trim() || "Sahabat Doll Heaven";
+        const pledge = certPledgeSelect.value;
+
+        certPreviewId.textContent = "No. Registrasi: " + currentCertRegNo;
+        certPreviewImg.src = doll.image;
+        certPreviewImg.alt = doll.name;
+        certPreviewNickname.textContent = nickname;
+        certPreviewModel.textContent = "Varian: " + doll.name + " (" + doll.code + ")";
+        certPreviewAdopter.textContent = adopter;
+        certPreviewPledge.textContent = '"' + pledge + '"';
+        certPreviewDate.textContent = formatIndoDate(new Date());
+      }
+
+      function triggerPawStampAnim() {
+        if (!certPawStamp) return;
+        certPawStamp.classList.remove("stamped-pop");
+        void certPawStamp.offsetWidth;
+        certPawStamp.classList.add("stamped-pop");
+      }
+
+      function openAdoptionCertificate(dollCode) {
+        if (dollCode && certDollSelect) {
+          certDollSelect.value = dollCode;
+        }
+        currentCertRegNo = "DH-" + new Date().getFullYear() + "-" + Math.floor(1000 + Math.random() * 9000);
+        if (!certNicknameInput.value.trim()) {
+          certNicknameInput.value = cuteNicknames[Math.floor(Math.random() * cuteNicknames.length)];
+        }
+        updateCertificatePreview();
+        certOverlay.classList.add("open");
+        triggerPawStampAnim();
+      }
+
+      populateCertDollOptions();
+
+      document.getElementById("btnOpenCertHeader").addEventListener("click", function () {
+        openAdoptionCertificate();
+      });
+
+      document.getElementById("cert-close").addEventListener("click", function () {
+        certOverlay.classList.remove("open");
+      });
+
+      certOverlay.addEventListener("click", function (e) {
+        if (e.target === certOverlay) certOverlay.classList.remove("open");
+      });
+
+      certDollSelect.addEventListener("change", updateCertificatePreview);
+      certNicknameInput.addEventListener("input", updateCertificatePreview);
+      certAdopterInput.addEventListener("input", updateCertificatePreview);
+      certPledgeSelect.addEventListener("change", updateCertificatePreview);
+
+      document.getElementById("btnRandomNickname").addEventListener("click", function () {
+        const pick = cuteNicknames[Math.floor(Math.random() * cuteNicknames.length)];
+        certNicknameInput.value = pick;
+        updateCertificatePreview();
+      });
+
+      document.getElementById("btnStampCertificate").addEventListener("click", function () {
+        updateCertificatePreview();
+        triggerPawStampAnim();
+        const nick = certNicknameInput.value.trim() || "Mochi";
+        store.showToast("Sertifikat adopsi untuk " + nick + " resmi dicap!");
+        triggerWave("Yeay! Selamat atas adopsi si " + nick + "! 📜🐾", 3400);
+      });
+
+      /* Generate & Unduh Sertifikat PNG Resolusi Tinggi */
+      document.getElementById("btnDownloadCertificate").addEventListener("click", function () {
+        const selectedCode = certDollSelect.value;
+        const doll = store.catalogProducts.find(function (p) { return p.code === selectedCode; }) || store.catalogProducts[0];
+        if (!doll) return;
+
+        const nickname = certNicknameInput.value.trim() || "Mochi";
+        const adopter = certAdopterInput.value.trim() || "Sahabat Doll Heaven";
+        const pledge = certPledgeSelect.value;
+        const dateStr = formatIndoDate(new Date());
+        const accentColor = getComputedStyle(document.documentElement).getPropertyValue("--rm-accent").trim() || "#D6684E";
+
+        const canvas = document.createElement("canvas");
+        canvas.width = 1000;
+        canvas.height = 720;
+        const ctx = canvas.getContext("2d");
+
+        // 1. Latar kertas krem + motif kotak grid tipis
+        ctx.fillStyle = "#FFFDF8";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        ctx.strokeStyle = "rgba(201, 164, 133, 0.22)";
+        ctx.lineWidth = 1;
+        for (let gx = 0; gx < canvas.width; gx += 28) {
+          ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, canvas.height); ctx.stroke();
+        }
+        for (let gy = 0; gy < canvas.height; gy += 28) {
+          ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(canvas.width, gy); ctx.stroke();
+        }
+
+        // 2. Bingkai jahitan putus-putus (stitch border)
+        ctx.save();
+        ctx.strokeStyle = "#C9A485";
+        ctx.lineWidth = 4;
+        ctx.setLineDash([12, 8]);
+        ctx.strokeRect(28, 28, canvas.width - 56, canvas.height - 56);
+        ctx.restore();
+
+        // 3. Washi tape di atas tengah
+        ctx.save();
+        ctx.translate(canvas.width / 2, 28);
+        ctx.rotate(-0.025);
+        ctx.fillStyle = "rgba(236, 198, 152, 0.85)";
+        ctx.fillRect(-95, -14, 190, 28);
+        ctx.restore();
+
+        // 4. Header & Judul Sertifikat
+        ctx.textAlign = "center";
+        ctx.fillStyle = accentColor;
+        ctx.font = "bold 17px sans-serif";
+        ctx.fillText("DOLL HEAVEN STUDIO  •  OFFICIAL ADOPTION", canvas.width / 2, 86);
+
+        ctx.fillStyle = "#3B271C";
+        ctx.font = "bold 40px 'Fredoka', sans-serif";
+        ctx.fillText("Akta Adopsi Boneka Rajut", canvas.width / 2, 134);
+
+        ctx.fillStyle = "#7A6051";
+        ctx.font = "600 16px sans-serif";
+        ctx.fillText("No. Registrasi: " + currentCertRegNo, canvas.width / 2, 162);
+
+        // 5. Bingkai Polaroid Foto Boneka
+        const drawTextAndFinish = function () {
+          ctx.fillStyle = "#7A6051";
+          ctx.font = "17px sans-serif";
+          ctx.fillText("Dengan penuh kehangatan menyatakan bahwa boneka ini bernama:", canvas.width / 2, 386);
+
+          ctx.fillStyle = accentColor;
+          ctx.font = "bold 46px 'Fredoka', sans-serif";
+          ctx.fillText(nickname, canvas.width / 2, 436);
+
+          ctx.fillStyle = "#3B271C";
+          ctx.font = "bold 18px sans-serif";
+          ctx.fillText("Varian: " + doll.name + " (" + doll.code + ")", canvas.width / 2, 466);
+
+          // Kotak Orang Tua Asuh
+          ctx.save();
+          ctx.fillStyle = "#FAF4EC";
+          ctx.strokeStyle = "#C9A485";
+          ctx.lineWidth = 2;
+          ctx.setLineDash([8, 6]);
+          ctx.fillRect(150, 486, 700, 92);
+          ctx.strokeRect(150, 486, 700, 92);
+          ctx.restore();
+
+          ctx.fillStyle = "#7A6051";
+          ctx.font = "15px sans-serif";
+          ctx.fillText("Telah resmi diadopsi oleh:", canvas.width / 2, 512);
+
+          ctx.fillStyle = "#3B271C";
+          ctx.font = "bold 26px 'Fredoka', sans-serif";
+          ctx.fillText(adopter, canvas.width / 2, 542);
+
+          ctx.fillStyle = "#7A6051";
+          ctx.font = "italic 15px sans-serif";
+          ctx.fillText('"' + pledge + '"', canvas.width / 2, 566);
+
+          // Footer Tanggal & Stempel Paw
+          ctx.textAlign = "left";
+          ctx.fillStyle = "#3B271C";
+          ctx.font = "bold 16px sans-serif";
+          ctx.fillText("Tanggal Adopsi: " + dateStr, 72, 628);
+          ctx.fillStyle = "#7A6051";
+          ctx.font = "15px sans-serif";
+          ctx.fillText("Material: 100% Handmade Milk Cotton • Doll Heaven Bandung", 72, 654);
+
+          // Stempel bulat di kanan bawah
+          ctx.save();
+          ctx.translate(845, 628);
+          ctx.rotate(-0.2);
+          ctx.strokeStyle = accentColor;
+          ctx.lineWidth = 3.5;
+          ctx.beginPath();
+          ctx.arc(0, 0, 46, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(0, 0, 40, 0, Math.PI * 2);
+          ctx.stroke();
+
+          ctx.textAlign = "center";
+          ctx.fillStyle = accentColor;
+          ctx.font = "28px sans-serif";
+          ctx.fillText("🐾", 0, 2);
+          ctx.font = "bold 11px sans-serif";
+          ctx.fillText("SAH ADOPSI", 0, 22);
+          ctx.restore();
+
+          try {
+            const link = document.createElement("a");
+            link.download = "Sertifikat-Adopsi-" + nickname.replace(/\s+/g, "-") + ".png";
+            link.href = canvas.toDataURL("image/png");
+            link.click();
+            store.showToast("Sertifikat PNG berhasil disimpan!");
+          } catch (err) {
+            store.showToast("Sertifikat siap! Silakan screenshot kartu di samping.");
+          }
+        };
+
+        // Gambar frame polaroid dulu
+        ctx.save();
+        ctx.fillStyle = "#FFFFFF";
+        ctx.strokeStyle = "#C9A485";
+        ctx.lineWidth = 3;
+        ctx.setLineDash([7, 5]);
+        ctx.fillRect(415, 184, 170, 170);
+        ctx.strokeRect(415, 184, 170, 170);
+        ctx.restore();
+
+        const imgEl = new Image();
+        imgEl.crossOrigin = "anonymous";
+        imgEl.onload = function () {
+          try {
+            ctx.drawImage(imgEl, 425, 194, 150, 150);
+          } catch (_) {
+            ctx.font = "76px sans-serif";
+            ctx.fillText("🧸", canvas.width / 2, 294);
+          }
+          drawTextAndFinish();
+        };
+        imgEl.onerror = function () {
+          ctx.font = "76px sans-serif";
+          ctx.fillText("🧸", canvas.width / 2, 294);
+          drawTextAndFinish();
+        };
+        imgEl.src = doll.image;
+      });
+
+      /* ======================================================================
+         KATALOG, FILTER & QUICK-VIEW
+         ====================================================================== */
+      const gridContainer = document.getElementById("catalog-grid");
+      const statTotal = document.getElementById("stat-total-model");
+      const tabsContainer = document.getElementById("craft-tabs");
+      const searchInput = document.getElementById("craft-search");
+
+      let activeCategory = "all";
+      let searchTerm = "";
+      let activeQvCode = null;
+
+      if (statTotal) {
+        statTotal.textContent = String(store.catalogProducts.length);
+      }
+
+      const categories = Array.from(
+        new Set(store.catalogProducts.map(function (p) { return p.category; }).filter(Boolean))
+      );
+      categories.forEach(function (cat) {
+        const chip = document.createElement("button");
+        chip.type = "button";
+        chip.className = "craft-chip";
+        chip.setAttribute("data-cat", cat);
+        chip.textContent = "🧶 " + cat;
+        tabsContainer.appendChild(chip);
+      });
+
+      function getQtyInCart(code) {
+        const found = store.getCart().find(function (c) { return c.code === code; });
+        return found ? found.qty : 0;
+      }
+
+      function renderCatalog() {
+        const list = store.catalogProducts.filter(function (item) {
+          const okCat = activeCategory === "all" || item.category === activeCategory;
+          const q = searchTerm.toLowerCase();
+          const okSearch =
+            !q ||
+            item.name.toLowerCase().includes(q) ||
+            item.code.toLowerCase().includes(q) ||
+            (item.description && item.description.toLowerCase().includes(q));
+          return okCat && okSearch;
+        });
+
+        if (list.length === 0) {
+          gridContainer.innerHTML = '<div class="empty-state">🧸 Boneka yang kamu cari belum ditemukan. Coba kata kunci lain ya!</div>';
+          return;
+        }
+
+        gridContainer.innerHTML = list.map(function (item) {
+          const stockClass = item.isLimited ? "stock-limited" : "stock-ready";
+          const inCart = getQtyInCart(item.code);
+          const btnText = inCart > 0
+            ? "+ Tambah Lagi (" + inCart + " di keranjang)"
+            : "+ Adopsi ke Keranjang";
+
+          return (
+            '<article class="product-card">' +
+            '  <div class="card-tape" aria-hidden="true"></div>' +
+            '  <div class="product-visual" data-peek="' + store.escapeHtml(item.code) + '">' +
+            '    <span class="product-code">' + store.escapeHtml(item.code) + '</span>' +
+            '    <span class="product-category">' + store.escapeHtml(item.category) + '</span>' +
+            '    <img src="' + store.escapeHtml(item.image) + '" alt="' + store.escapeHtml(item.name) + '" loading="lazy">' +
+            '    <span class="peek-badge">🔍 Intip Detail</span>' +
+            '  </div>' +
+            '  <div class="product-body">' +
+            '    <h3 class="product-title">' + store.escapeHtml(item.name) + '</h3>' +
+            '    <p class="product-desc">' + store.escapeHtml(item.description) + '</p>' +
+            '    <div class="product-specs">' +
+            '      <div class="spec-row"><span class="spec-label">📏 Tinggi Boneka</span><span class="spec-value">' + store.escapeHtml(item.height) + '</span></div>' +
+            '      <div class="spec-row"><span class="spec-label">🧶 Material</span><span class="spec-value">' + store.escapeHtml(item.material) + '</span></div>' +
+            '    </div>' +
+            '    <div class="product-footer">' +
+            '      <span class="product-price">' + store.escapeHtml(item.price) + '</span>' +
+            '      <span class="stock-label ' + stockClass + '">' + store.escapeHtml(item.status) + '</span>' +
+            '    </div>' +
+            '    <button type="button" class="btn btn-primary btn-block btn-add-cart" data-code="' + store.escapeHtml(item.code) + '">' + btnText + '</button>' +
+            '  </div>' +
+            '</article>'
+          );
+        }).join("");
+      }
+
+      tabsContainer.addEventListener("click", function (e) {
+        const chip = e.target.closest(".craft-chip");
+        if (!chip) return;
+        tabsContainer.querySelectorAll(".craft-chip").forEach(function (c) { c.classList.remove("active"); });
+        chip.classList.add("active");
+        activeCategory = chip.getAttribute("data-cat");
+        renderCatalog();
+      });
+
+      searchInput.addEventListener("input", function (e) {
+        searchTerm = e.target.value.trim();
+        renderCatalog();
+      });
+
+      const qvOverlay = document.getElementById("qv-overlay");
+      const qvPhotoWrap = document.getElementById("qv-photo-wrap");
+      const qvHint = document.getElementById("qv-hint");
+
+      function openQuickView(code) {
+        const item = store.catalogProducts.find(function (p) { return p.code === code; });
+        if (!item) return;
+        activeQvCode = code;
+        document.getElementById("qv-img").src = item.image;
+        document.getElementById("qv-img").alt = item.name;
+        document.getElementById("qv-cat").textContent = item.category;
+        document.getElementById("qv-title").textContent = item.name;
+        document.getElementById("qv-code").textContent = "Kode Produk: " + item.code;
+        document.getElementById("qv-desc").textContent = item.description;
+        document.getElementById("qv-height").textContent = item.height;
+        document.getElementById("qv-material").textContent = item.material;
+        document.getElementById("qv-status").textContent = item.status;
+        document.getElementById("qv-price").textContent = item.price;
+        qvHint.textContent = "👆 Klik boneka untuk tes keempukan dakron!";
+        qvOverlay.classList.add("open");
+      }
+
+      qvPhotoWrap.addEventListener("click", function () {
+        qvPhotoWrap.classList.add("squished");
+        qvHint.textContent = "☁️ Empuk banget! Dakron Grade A!";
+        setTimeout(function () {
+          qvPhotoWrap.classList.remove("squished");
+        }, 220);
+      });
+
+      document.getElementById("qv-close").addEventListener("click", function () {
+        qvOverlay.classList.remove("open");
+      });
+
+      qvOverlay.addEventListener("click", function (e) {
+        if (e.target === qvOverlay) qvOverlay.classList.remove("open");
+      });
+
+      document.getElementById("qv-add-btn").addEventListener("click", function () {
+        if (!activeQvCode) return;
+        const item = store.catalogProducts.find(function (p) { return p.code === activeQvCode; });
+        if (!item) return;
+        store.addToCart(activeQvCode, 1);
+        store.showToast(item.name + " ditambahkan ke keranjang");
+        qvOverlay.classList.remove("open");
+        syncBrandInTopbar();
+        renderCatalog();
+        openAdoptionCertificate(activeQvCode);
+      });
+
+      gridContainer.addEventListener("click", function (e) {
+        const btn = e.target.closest(".btn-add-cart");
+        if (btn) {
+          const code = btn.getAttribute("data-code");
+          const item = store.catalogProducts.find(function (p) { return p.code === code; });
+          if (!item) return;
+          store.addToCart(code, 1);
+          store.showToast(item.name + " ditambahkan ke keranjang");
+          syncBrandInTopbar();
+          renderCatalog();
+          openAdoptionCertificate(code);
+          return;
+        }
+
+        const peek = e.target.closest("[data-peek]");
+        if (peek) {
+          openQuickView(peek.getAttribute("data-peek"));
+        }
+      });
+
+      document.querySelectorAll(".mood-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          document.querySelectorAll(".mood-btn").forEach(function (b) { b.classList.remove("active"); });
+          btn.classList.add("active");
+          document.documentElement.style.setProperty("--rm-accent", btn.getAttribute("data-accent"));
+          document.documentElement.style.setProperty("--rm-accent-dark", btn.getAttribute("data-dark"));
+          document.documentElement.style.setProperty("--rm-paper", btn.getAttribute("data-paper"));
+          triggerWave("Wah, syal & tema benangku ganti warna! 🎨", 2600);
+        });
+      });
+
+      const fill = document.getElementById("yarnProgressFill");
+      const ball = document.getElementById("yarnScrollTop");
+      window.addEventListener("scroll", function () {
+        const y = window.scrollY;
+        const h = document.documentElement.scrollHeight - window.innerHeight;
+        if (fill) fill.style.width = (h > 0 ? (y / h) * 100 : 0) + "%";
+        if (ball) ball.style.transform = "rotate(" + (y * 0.5) + "deg)";
+      });
+      if (ball) {
+        ball.addEventListener("click", function () {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      }
+
+      store.onRealtimeUpdate(function () {
+        syncBrandInTopbar();
+        renderCatalog();
+      });
+
+      document.getElementById("current-year").textContent = new Date().getFullYear();
+      renderCatalog();
+    })();
   </script>
-
 </body>
 </html>
+
